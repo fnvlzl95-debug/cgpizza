@@ -144,7 +144,8 @@ export function ProfitStructureSection() {
               </p>
             </div>
 
-            <div className="w-full max-w-[17.5rem] sm:max-w-[22rem] lg:max-w-[min(17vw,29.5vh)]">
+            {/* The profit sticker spills above the ring; on a phone the subhead sits right on top of it. */}
+            <div className="mt-5 w-full max-w-[17.5rem] sm:max-w-[22rem] lg:mt-0 lg:max-w-[min(17vw,29.5vh)]">
               <ProfitDonut />
             </div>
           </div>

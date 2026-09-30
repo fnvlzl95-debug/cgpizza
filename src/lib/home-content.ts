@@ -185,7 +185,7 @@ export const profitStructure = {
     { key: "platform", icon: "phone", label: "플랫폼", range: "8~12%", share: 10, fill: "#8a6a62" },
     { key: "labor", icon: "people", label: "인건비", range: "12~18%", share: 15, fill: "#2a0a06" },
     { key: "etc", icon: "gear", label: "기타 운영비", range: "8~15%", share: 11.5, fill: "#a68a80" },
-    { key: "profit", icon: "coins", label: "예상 영업이익", range: "12~18%", share: 15, fill: "#F58A0B" },
+    { key: "profit", icon: "coins", label: "예상 영업이익", range: "18%", share: 18, fill: "#F58A0B" },
   ],
   center: {
     label: "월 평균 매출",
@@ -195,8 +195,8 @@ export const profitStructure = {
   },
   headlineStat: {
     label: "예상 영업이익",
-    value: "12~18",
-    note: "최대 예상 영업이익 범위",
+    value: "18",
+    note: "최대 예상 영업이익",
   },
   table: {
     title: "수익 구조 한눈에 보기",
@@ -208,7 +208,7 @@ export const profitStructure = {
       { icon: "people", label: "인건비", sub: "", ratio: "12~18%" },
       { icon: "gear", label: "기타 운영비", sub: "(공과금, 소모품, 카드수수료, 세무 등)", ratio: "8~15%" },
     ],
-    total: { label: "예상 영업이익", ratio: "12~18%" },
+    total: { label: "예상 영업이익", ratio: "18%" },
     cta: {
       question: "우리 매장의 실제 수익이 궁금하다면?",
       label: "수익 구조 상담 신청하기",
