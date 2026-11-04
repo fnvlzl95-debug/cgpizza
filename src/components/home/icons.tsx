@@ -365,15 +365,20 @@ export function CrownIcon({ className }: IconProps) {
 
 /* ── Section art drawn as vector (S5 cards 1 and 4) ─────────── */
 
-export function TargetArt({ className }: IconProps) {
+export function StartupCostArt({ className }: IconProps) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" strokeLinecap="round">
-        <circle cx="60" cy="60" r="34" strokeWidth="7" />
-        <circle cx="60" cy="60" r="19" strokeWidth="7" />
-        <path strokeWidth="7" d="M60 8v18M60 94v18M8 60h18M94 60h18" />
+      <g stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round">
+        <path fill="none" d="M59 8v16M37 17l8 9M81 17l-8 9" />
+        <path
+          fill="var(--color-yellow-500)"
+          d="M15 48v43c0 6 13 11 29 11s29-5 29-11V48Z"
+        />
+        <path fill="none" d="M15 62c0 6 13 11 29 11s29-5 29-11M15 77c0 6 13 11 29 11s29-5 29-11" />
+        <ellipse cx="44" cy="48" rx="29" ry="10" fill="var(--color-yellow-500)" />
+        <circle cx="81" cy="89" r="27" fill="var(--color-yellow-500)" />
+        <path fill="none" d="m67 79 7 21 7-21 7 21 7-21M65 87h32M66 93h30" />
       </g>
-      <circle cx="60" cy="60" r="7" fill="currentColor" />
     </svg>
   );
 }

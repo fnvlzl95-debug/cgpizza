@@ -1,12 +1,12 @@
 import Image from "next/image";
-import { GrowthArt, TargetArt } from "@/components/home/icons";
+import { GrowthArt, StartupCostArt } from "@/components/home/icons";
 import { EyebrowPill } from "@/components/home/ui/eyebrow-pill";
 import { focusSystem as data } from "@/lib/home-content";
 
 /** Geometry from 77-중간 수정후.png: yellow ground, four cream cards, navy operators. */
 
 const artByName = {
-  target: TargetArt,
+  "startup-cost": StartupCostArt,
   growth: GrowthArt,
 } as const;
 
@@ -28,7 +28,11 @@ function CardArt({ art }: { art: (typeof data.cards)[number]["art"] }) {
   }
 
   const Art = artByName[art.name as keyof typeof artByName];
-  return <Art className="h-[62%] w-[62%] text-ink-900" />;
+  return (
+    <Art
+      className={`${art.name === "startup-cost" ? "h-[72%] w-[72%]" : "h-[62%] w-[62%]"} text-ink-900`}
+    />
+  );
 }
 
 function Operator({ symbol }: { symbol: string }) {
@@ -75,7 +79,12 @@ export function FocusSystemSection() {
             <li key={card.title} className="flex flex-col items-center lg:flex-1 lg:flex-row lg:items-stretch">
               <article className="flex h-full w-full flex-1 flex-col items-center rounded-panel border-2 border-ink-900 bg-cream-card px-3 py-5 text-center shadow-card sm:px-5 lg:px-pill lg:py-block">
                 <h3 className="text-[1rem] font-black tracking-[-0.04em] text-ink-900 sm:text-[1.2rem] lg:text-[clamp(1.15rem,1.75vw,1.85rem)]">
-                  {card.title}
+                  {"titleAccent" in card ? (
+                    <>
+                      {card.title.slice(0, -card.titleAccent.length)}
+                      <span className="text-red-500">{card.titleAccent}</span>
+                    </>
+                  ) : card.title}
                 </h3>
                 <span aria-hidden="true" className="mt-group block h-0.5 w-14 bg-gold-600" />
 

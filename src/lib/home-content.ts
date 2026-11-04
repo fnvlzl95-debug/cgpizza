@@ -244,12 +244,12 @@ export const focusSystem = {
   subhead: "배달과 포장에 집중해 운영 효율과 회전율을 함께 끌어올리는 구조",
   cards: [
     {
-      title: "집중 운영 시스템",
-      art: { kind: "svg", name: "target", src: "", alt: "" },
+      title: "창업비용 최소화",
+      titleAccent: "최소화",
+      art: { kind: "svg", name: "startup-cost", src: "", alt: "" },
       body: [
-        { text: "핵심에 집중한 운영으로", strong: false, inline: false },
-        { text: "더 단순하고 ", strong: false, inline: true },
-        { text: "효율적인 매장 관리", strong: true, inline: true },
+        { text: "초기 투자 부담을 줄인", strong: false, inline: false },
+        { text: "실속형 창업", strong: true, inline: false },
       ],
       connector: "=",
     },
