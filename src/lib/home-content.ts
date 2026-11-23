@@ -51,7 +51,7 @@ export const hero = {
   proofs: [
     { icon: "leaf", title: "신선한 재료", note: "엄선된 프리미엄 재료 사용" },
     { icon: "chef", title: "정직한 조리", note: "위생과 품질을 지키는 조리" },
-    { icon: "medal", title: "최고의 맛", note: "한 판의 기준을 만드는 맛" },
+    { icon: "medal", title: "파로 도우의 특별함", note: "맛은 살리고, 속은 편안하게" },
   ],
   image: {
     // Rotated 90° from the source asset so the shrimp half sits left and the
@@ -308,9 +308,9 @@ export const realKitchen = {
       body: ["고온의 오븐에서 풍미를 살려 구워냅니다."],
     },
     {
-      icon: "temp",
-      title: "최고의 온도로, 가장 맛있게",
-      body: ["가장 맛있는 온도로 바로 제공합니다."],
+      icon: "wheat",
+      title: "도우부터 다른 피자",
+      body: ["특별한 파로로 완성한 한 판"],
     },
   ],
   videos: [

@@ -7,7 +7,7 @@ import {
   CrownIcon,
   FlameIcon,
   LeafIcon,
-  ThermometerIcon,
+  WheatIcon,
 } from "@/components/home/icons";
 import { EyebrowPill } from "@/components/home/ui/eyebrow-pill";
 import { realKitchen as data } from "@/lib/home-content";
@@ -27,7 +27,7 @@ import { realKitchen as data } from "@/lib/home-content";
 const pointIcons = {
   leaf: LeafIcon,
   flame: FlameIcon,
-  temp: ThermometerIcon,
+  wheat: WheatIcon,
 } as const;
 
 const COUNT = data.videos.length;
