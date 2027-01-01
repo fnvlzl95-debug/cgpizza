@@ -237,6 +237,7 @@ export const profitStructure = {
 
 /* ── S5 · 집중운영 시스템 (77-중간 수정후.png) ───────────────── */
 export const focusSystem = {
+  id: "focus-system",
   pill: "운영 시스템",
   headlineLead: "최강피자 ",
   headlineAccent: "집중운영",
@@ -279,6 +280,55 @@ export const focusSystem = {
       body: [
         { text: "배달과 포장에 집중해", strong: false, inline: false },
         { text: "운영 효율과 매출 회전율 극대화", strong: true, inline: false },
+      ],
+      connector: null,
+    },
+  ],
+} as const;
+
+/* ── S5b · 파로 도우 차별화 시스템 ───────────────────────────── */
+export const doughSystem = {
+  id: "dough-system",
+  pill: "도우 시스템",
+  headlineLead: "최강피자 ",
+  headlineAccent: "차별화",
+  headlineTail: " 시스템",
+  subhead: "좋은 재료와 매일 직접 반죽하는 정성으로 완성하는 한 판의 기준",
+  cards: [
+    {
+      title: "차별화된 파로 도우",
+      titleAccent: "파로 도우",
+      art: { kind: "dough", position: "left top" },
+      body: [
+        { text: "고소한 풍미와 쫄깃한 식감", strong: false, inline: false },
+        { text: "최강피자만의 특별한 도우", strong: true, inline: false },
+      ],
+      connector: "=",
+    },
+    {
+      title: "프리미엄 파로",
+      art: { kind: "dough", position: "right top" },
+      body: [
+        { text: "고대곡물 파로를 사용한", strong: false, inline: false },
+        { text: "특별한 도우의 시작", strong: true, inline: false },
+      ],
+      connector: "+",
+    },
+    {
+      title: "매일 직접 반죽",
+      art: { kind: "dough", position: "left bottom" },
+      body: [
+        { text: "각 매장에서 정성을 담아", strong: false, inline: false },
+        { text: "매일 직접 반죽", strong: true, inline: false },
+      ],
+      connector: "+",
+    },
+    {
+      title: "체계적인 숙성",
+      art: { kind: "dough", position: "right bottom" },
+      body: [
+        { text: "체계적인 발효와 숙성으로", strong: false, inline: false },
+        { text: "도우의 풍미와 식감 완성", strong: true, inline: false },
       ],
       connector: null,
     },

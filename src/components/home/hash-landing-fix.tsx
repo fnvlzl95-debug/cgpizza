@@ -39,7 +39,8 @@ export function HashLandingFix() {
       }
       if (!target) return;
       const raw = getComputedStyle(document.documentElement).getPropertyValue("--header-offset");
-      const offset = Number.parseFloat(raw);
+      // Some targets already reserve space for the header in their padding.
+      const offset = target.hasAttribute("data-header-inset") ? 0 : Number.parseFloat(raw);
       const top =
         window.scrollY +
         target.getBoundingClientRect().top -

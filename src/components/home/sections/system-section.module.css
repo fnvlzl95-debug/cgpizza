@@ -1,0 +1,54 @@
+.doughArt {
+  width: min(15vw, 27vh, 16.5rem);
+}
+
+.dough article p {
+  letter-spacing: -0.03em;
+}
+
+@media (width >= 64rem) {
+  .dough ul {
+    margin-top: var(--spacing-section);
+  }
+
+  .dough article {
+    padding-block: var(--spacing-section);
+  }
+
+  .dough article p {
+    font-size: clamp(0.94rem, 1.32vw, 1.45rem);
+  }
+}
+
+@media (width < 64rem) {
+  .dough h2 {
+    font-size: min(8.2vw, 2.4rem);
+  }
+
+  .doughArt {
+    width: min(30vw, 13.5svh, 9rem);
+  }
+}
+
+/* Keep the second row clear of the fixed consultation button on phones. */
+@media (width < 40rem) {
+  .dough {
+    --spacing-block: clamp(0.25rem, 4svh - 1.5rem, 0.75rem);
+    --spacing-group: var(--spacing-block);
+    --spacing-label: 1rem;
+    padding-top: calc(var(--header-offset) + 0.625rem);
+  }
+
+  .doughArt {
+    width: min(30vw, clamp(4rem, 30svh - 8rem, 8rem));
+  }
+
+  .dough article {
+    padding: clamp(0.5rem, 3svh - 0.75rem, 1rem) 0.375rem;
+  }
+
+  .dough article p {
+    font-size: min(3.72vw, 0.85rem);
+    line-height: 1.55;
+  }
+}

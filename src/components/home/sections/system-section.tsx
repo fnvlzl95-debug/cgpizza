@@ -1,16 +1,27 @@
 import Image from "next/image";
 import { GrowthArt, StartupCostArt } from "@/components/home/icons";
 import { EyebrowPill } from "@/components/home/ui/eyebrow-pill";
-import { focusSystem as data } from "@/lib/home-content";
+import type { doughSystem, focusSystem } from "@/lib/home-content";
+import styles from "./system-section.module.css";
 
-/** Geometry from 77-중간 수정후.png: yellow ground, four cream cards, navy operators. */
+type SystemData = typeof focusSystem | typeof doughSystem;
 
 const artByName = {
   "startup-cost": StartupCostArt,
   growth: GrowthArt,
 } as const;
 
-function CardArt({ art }: { art: (typeof data.cards)[number]["art"] }) {
+function CardArt({ art }: { art: SystemData["cards"][number]["art"] }) {
+  if (art.kind === "dough") {
+    return (
+      <span
+        aria-hidden="true"
+        className="h-full w-full bg-[url('/assets/user/system/farro-dough.webp')] bg-size-[200%_200%] bg-no-repeat"
+        style={{ backgroundPosition: art.position }}
+      />
+    );
+  }
+
   if (art.kind === "image") {
     return (
       <Image
@@ -27,7 +38,7 @@ function CardArt({ art }: { art: (typeof data.cards)[number]["art"] }) {
     );
   }
 
-  const Art = artByName[art.name as keyof typeof artByName];
+  const Art = artByName[art.name];
   return (
     <Art
       className={`${art.name === "startup-cost" ? "h-[72%] w-[72%]" : "h-[62%] w-[62%]"} text-ink-900`}
@@ -46,11 +57,13 @@ function Operator({ symbol }: { symbol: string }) {
   );
 }
 
-export function FocusSystemSection() {
+export function SystemSection({ data }: { data: SystemData }) {
+  const isDough = data.id === "dough-system";
   return (
     <section
-      id="focus-system"
-      className="app-screen-snap-target section-screen section-lead relative overflow-hidden bg-yellow-500"
+      id={data.id}
+      data-header-inset={isDough ? "" : undefined}
+      className={`app-screen-snap-target section-screen section-lead relative overflow-hidden bg-yellow-500 ${isDough ? styles.dough : ""}`}
     >
       {/* Faint grid the comp lays over the yellow field. */}
       <div
@@ -89,7 +102,7 @@ export function FocusSystemSection() {
                 <span aria-hidden="true" className="mt-group block h-0.5 w-14 bg-gold-600" />
 
                 {/* Every card gets the comp's cream disc, vector art included. */}
-                <span className="mt-block flex aspect-square w-[6.6rem] items-center justify-center overflow-hidden rounded-full bg-disc sm:w-[9rem] lg:w-[min(13.4vw,23vh)]">
+                <span className={`mt-block flex aspect-square items-center justify-center overflow-hidden rounded-full bg-disc ${isDough ? styles.doughArt : "w-[6.6rem] sm:w-[9rem] lg:w-[min(13.4vw,23vh)]"}`}>
                   <CardArt art={card.art} />
                 </span>
 

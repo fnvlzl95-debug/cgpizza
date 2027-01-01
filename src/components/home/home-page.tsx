@@ -4,14 +4,15 @@ import { HashLandingFix } from "@/components/home/hash-landing-fix";
 import { PortedViewportRuntimeFix } from "@/components/home/ported/ported-viewport-runtime-fix";
 import { SiteHeader } from "@/components/home/site-header";
 import { ContactFooterSection } from "@/components/home/sections/contact-footer-section";
-import { FocusSystemSection } from "@/components/home/sections/focus-system-section";
 import { FranchiseBenefitSection } from "@/components/home/sections/franchise-benefit-section";
 import { HeroSection } from "@/components/home/sections/hero-section";
 import { PhilosophySection } from "@/components/home/sections/philosophy-section";
 import { ProfitStructureSection } from "@/components/home/sections/profit-structure-section";
 import { RealKitchenSection } from "@/components/home/sections/real-kitchen-section";
 import { ReviewProofSection } from "@/components/home/sections/review-proof-section";
+import { SystemSection } from "@/components/home/sections/system-section";
 import { FloatingRail } from "@/components/home/ui/floating-rail";
+import { doughSystem, focusSystem } from "@/lib/home-content";
 
 /**
  * Section order follows 최강피자_홈페이지_전체스크롤_통합본.jpg, then the two
@@ -30,7 +31,8 @@ export function HomePage() {
         <FranchiseBenefitSection />
         <PhilosophySection />
         <ProfitStructureSection />
-        <FocusSystemSection />
+        <SystemSection data={focusSystem} />
+        <SystemSection data={doughSystem} />
         <RealKitchenSection />
         <ReviewProofSection />
         <ContactFooterSection />
