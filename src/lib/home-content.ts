@@ -75,7 +75,7 @@ export const franchiseBenefit = {
    * inside its own evidence. Client's wording, unedited.
    */
   claim: "최소 창업비용 보장",
-  subhead: "초기 부담은 낮추고, 오픈 초반 안정화와 운영 부담까지 함께 생각한 실전형 혜택 구성",
+  waivers: ["가맹비", "교육비", "물대보증금", "로열티"],
   columns: ["구분", "내용", "혜택"],
   rows: [
     {

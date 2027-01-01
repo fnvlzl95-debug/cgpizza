@@ -149,9 +149,20 @@ export function FranchiseBenefitSection() {
             </span>
           </p>
 
-          <p className="mx-auto mt-group max-w-[46rem] text-[0.95rem] text-ink-900/65 lg:max-w-none lg:text-[clamp(0.88rem,1.08vw,1.14rem)]">
-            {data.subhead}
-          </p>
+          <ul
+            aria-label="30호점까지 면제 혜택"
+            className="mt-group grid grid-cols-2 overflow-hidden rounded-band bg-yellow-500 text-ink-900 md:grid-cols-4"
+          >
+            {data.waivers.map((fee) => (
+              <li
+                key={fee}
+                className="flex flex-col items-center gap-1 py-4 font-black leading-none tracking-[-0.045em] odd:border-r border-ink-900/20 max-md:nth-[-n+2]:border-b md:border-r md:last:border-r-0 lg:py-[clamp(1rem,2vh,1.6rem)]"
+              >
+                <span className="whitespace-nowrap text-[clamp(1.125rem,5.2vw,1.55rem)] md:text-[clamp(1.35rem,2.1vw,2rem)]">{fee}</span>
+                <strong className="text-[clamp(2rem,8vw,2.6rem)] font-black text-red-hero md:text-[clamp(2.4rem,3.65vw,3.75rem)]">면제</strong>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <BenefitTable />
